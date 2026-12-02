@@ -81,7 +81,7 @@ def get_key(src_uid: str, src_name: str, key: str, uid: str) -> dict:
 def buy(base: str, name: str = "Tripwire Buy") -> list[dict]:
     rec, cam, small, jpg, post, speak, tok = (new_id() for _ in range(7))
     return [
-        action("comment", WFCommentActionText=f"{name} v{VERSION} ({base})"),
+        action("comment", WFCommentActionText=name),  # no version here: it is internal (sent as the `client` field)
         action("recordaudio", rec),
         action("takephoto", cam, WFCameraCaptureShowPreview=True),
         # Hosted requests are capped at 4.5 MB: shrink the photo (longest edge 1600 px) and send it as JPEG.
@@ -131,7 +131,7 @@ def if_has_value(ref: dict, body: list[dict]) -> list[dict]:
 def approve(base: str) -> list[dict]:
     get, cart, summ, reason, lst, pick, post, speak, url = (new_id() for _ in range(9))
     return [
-        action("comment", WFCommentActionText=f"Tripwire Approve v{VERSION} ({base})"),
+        action("comment", WFCommentActionText="Tripwire Approve"),
         action("downloadurl", get, WFURL=f"{base}/pending", WFHTTPMethod="GET"),
         get_key(get, "Contents of URL", "cart_id", cart),
         get_key(get, "Contents of URL", "summary", summ),
