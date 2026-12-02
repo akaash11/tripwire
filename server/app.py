@@ -251,7 +251,7 @@ async def _create_request(files: dict, text: str | None, client: str, default_cl
         return {"speak": "Tripwire is resting for today, try tomorrow.", "contract_id": None}
     req_id = "rq_" + uuid.uuid4().hex[:8]
     token = secrets.token_urlsafe(16)  # per-request view/decide token (web page + shopper chat page)
-    client = re.sub(r"[^A-Za-z0-9 ._-]", "", client or "")[:40] or default_client  # e.g. "Tripwire Buy 2.0"
+    client = re.sub(r"[^A-Za-z0-9 ._-]", "", client or "")[:40] or default_client  # e.g. "Tripwire 2.0"
     meta = {}
     for name, (data, filename, ctype) in files.items():
         meta[name] = {"bytes": len(data), "type": ctype}
@@ -403,7 +403,7 @@ async def api_state(request: Request):
 async def shortcut_file(name: str):
     """Signed iPhone Shortcuts, for anyone with the link. Only the known files are served."""
     from fastapi.responses import FileResponse
-    files = {"buy": "Tripwire Buy.shortcut", "check": "Check Shopify.shortcut", "approve": "Tripwire Approve.shortcut"}
+    files = {"buy": "Tripwire.shortcut", "check": "Check Shopify.shortcut", "approve": "Tripwire Approve.shortcut"}
     if name not in files:
         return JSONResponse({"error": "unknown shortcut"}, status_code=404)
     for folder in (ROOT / "phone" / "dist", ROOT / "phone" / "build" / "public"):  # dist is tracked, build is local

@@ -31,7 +31,7 @@ which is why the canary and Neon layers exist. Full write-up: [`evals/out/result
 ## Try it
 - **Short link:** [tripwire-labs.vercel.app](https://tripwire-labs.vercel.app) opens the live web page; [`/install`](https://tripwire-labs.vercel.app/install) has the Shortcut QR. Hosted on Vercel (free plan) with Upstash Redis, so it works with our laptops off. There is a daily request cap, so if it says "resting for today", try tomorrow.
 - **iPhone Shortcut:** scan [`docs/qr-install-shortcut.png`](docs/qr-install-shortcut.png) (or open `/install` on the
-  running server) → Add Shortcut → run **Tripwire Buy** ("Hey Siri, Tripwire Buy").
+  running server) → Add Shortcut → run **Tripwire** ("Hey Siri, Tripwire").
 - **No install:** [`docs/qr-web-buy.png`](docs/qr-web-buy.png) opens the web version (photo, voice or text).
 - A typical request takes **~18 s**: contract → agent shops (top results quoted in parallel for delivery and price) →
   guard → you approve (or raise the budget, which only you can do) → the merchant's Shop checkout.
