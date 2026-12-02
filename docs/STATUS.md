@@ -106,6 +106,14 @@ blocked as a replay; now the nonce is consumed when the checkout is handed to th
 6. After the event: ship-to from Shop `get_account`; per-user Approve shortcut; quarantine stage is a stub (search
    results are already stripped in `agent/tools.py`).
 
+## To do (2026-12-02)
+- **Read-only admin online (parked).** The admin page is local-only and answers 403 on Vercel, so hosted requests (kept in
+  Redis for 7 days) can't be viewed. Idea: one secret in a Vercel env var checked on every request (closed if unset), a
+  recent-requests list in Redis, and the existing Live and Orders views read-only. No key, model or settings tabs, no
+  Approve/Block, no checkout links or ids, and no Usage tab (the hosted app writes no usage file). About half a day; the
+  extra Redis commands count against the Upstash free limit.
+- Phone test of the Shortcut ("Tripwire", Tailscale off), including the Resize and Convert Image steps.
+
 ## Not done yet (older list)
 **Next (UI, Antigravity):** one shopper page. `/r/{token}` gets the actions (Approve, Raise budget), `/t/{token}` and
 `/buy` redirect to it, and STATE persists across restarts. Prompt: [`prompts/ANTIGRAVITY_SHOPPER_UI.md`](prompts/ANTIGRAVITY_SHOPPER_UI.md).
