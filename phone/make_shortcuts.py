@@ -1,6 +1,6 @@
 """Generate the two iPhone Shortcuts that talk to the Tripwire server.
 
-  Tripwire Buy      record voice -> take photo -> POST /request (multipart) -> open /t/{token} in Safari
+  Tripwire          record voice -> take photo -> POST /request (multipart) -> open /t/{token} in Safari
                     (live progress -> Approve -> merchant's Shop checkout with address + payment)
   Tripwire Approve  (optional, owner fallback; shows the LATEST pending cart) GET /pending -> Approve / Block -> POST /approve (JSON) -> show the reply -> open the Shop checkout
 
@@ -8,11 +8,11 @@ Usage (tailnet set for the owner's phone; public set for anyone, via Funnel on :
   python3 phone/make_shortcuts.py https://<machine>.<tailnet>.ts.net:10000/tripwire phone/build/public
   python3 phone/make_shortcuts.py https://<machine>.<tailnet>.ts.net/tripwire
   python3 phone/make_shortcuts.py https://tripwire-labs.vercel.app phone/build/public   # hosted (v2.0): root, no /tripwire
-  for n in "Tripwire Buy" "Tripwire Approve"; do
+  for n in "Tripwire" "Tripwire Approve"; do
     shortcuts sign --mode anyone -i "phone/build/$n.unsigned.shortcut" -o "phone/build/$n.shortcut"; done
-  open "phone/build/Tripwire Buy.shortcut"   # then "Tripwire Approve"; delete old copies first (re-import makes "Name 1")
+  open "phone/build/Tripwire.shortcut"   # then "Tripwire Approve"; delete old copies first (re-import makes "Name 1")
 
-Shortcut name = Siri phrase ("Hey Siri, Tripwire Buy").
+Shortcut name = Siri phrase ("Hey Siri, Tripwire").
 """
 from __future__ import annotations
 
@@ -78,7 +78,7 @@ def get_key(src_uid: str, src_name: str, key: str, uid: str) -> dict:
                   WFDictionaryKey=key, WFGetDictionaryValueType="Value")
 
 
-def buy(base: str, name: str = "Tripwire Buy") -> list[dict]:
+def buy(base: str, name: str = "Tripwire") -> list[dict]:
     rec, cam, small, jpg, post, speak, tok = (new_id() for _ in range(7))
     return [
         action("comment", WFCommentActionText=name),  # no version here: it is internal (sent as the `client` field)
@@ -177,8 +177,8 @@ def main() -> None:
         sys.exit(f"bad base URL {base!r}: must be https://<host>[:port][/tripwire] with no spaces")
     out = pathlib.Path(sys.argv[2]) if len(sys.argv) == 3 else OUT
     out.mkdir(parents=True, exist_ok=True)
-    # The shortcut's name is its Siri phrase: "Hey Siri, Check Shopify" runs the same flow as Tripwire Buy.
-    for name, acts, color, glyph in (("Tripwire Buy", buy(base), 4282601983, 59511),
+    # The shortcut's name is its Siri phrase: "Hey Siri, Check Shopify" runs the same flow as Tripwire.
+    for name, acts, color, glyph in (("Tripwire", buy(base), 4282601983, 59511),
                                       ("Check Shopify", buy(base, "Check Shopify"), 4282601983, 59511),
                                       ("Tripwire Approve", approve(base), 4292093695, 59446)):
         path = out / f"{name}.unsigned.shortcut"

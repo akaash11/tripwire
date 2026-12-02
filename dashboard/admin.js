@@ -284,7 +284,7 @@
     const reqs = data.requests || [];
     if (!reqs.length) {
       frag.appendChild(el("div", { className: "empty-state" },
-        "No requests yet. Speak a request via Tripwire Buy or type one above."));
+        "No requests yet. Speak a request via Tripwire or type one above."));
     } else {
       for (const req of reqs) {
         frag.appendChild(renderRequestCard(req));
